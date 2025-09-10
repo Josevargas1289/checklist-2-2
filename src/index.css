@@ -1,0 +1,267 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --brand: #2563eb;
+  --ok: #16a34a;
+  --bad: #dc2626;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Helvetica, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+
+input[type="date"], input[type="email"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover { background: #f3f4f6; }
+.btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+.btn.outline { background: transparent; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px; border-bottom: 1px solid var(--border); }
+
+/* Switch */
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; transition: .2s; border-radius: 22px;
+}
+.slider:before {
+  position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+  background-color: white; transition: .2s; border-radius: 50%;
+}
+input:checked + .slider { background-color: #4ade80; }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* Badges */
+.badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* ==== MODALES ==== */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content.success h3 { color: #16a34a; }
+.modal-content.error h3 { color: #dc2626; }
+
+.modal-btn {
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.modal-btn:hover { opacity: 0.9; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ==== Ajustes tabla en PC ==== */
+.table th {
+  text-align: left;
+}
+.table td {
+  vertical-align: middle;
+}
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  width: 40px;
+  text-align: center;
+}
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  width: 60%;
+  text-align: left;
+}
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 30%;
+  text-align: center;
+}
+
+.badge.yes { background: #dcfce7; color: var(--ok); }
+.badge.no { background: #fee2e2; color: var(--bad); }
+
+/* === Normaliza altura/estilo de fecha y botones === */
+input[type="date"],
+.btn {
+  height: 44px;
+  line-height: 44px;
+  border-radius: 12px;
+}
+
+/* iOS/Safari: quita estilo nativo y alinea */
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+/* iOS: icono del calendario más discreto */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  margin-right: 4px;
+}
+
+/* La etiqueta "Fecha" a la misma altura visual */
+label > input[type="date"] {
+  margin-top: 4px;
+}
+
+/* ===== Layout de la fila de controles ===== */
+.row.controls {
+  gap: 10px;
+}
+
+@media (min-width: 601px) {
+  .row.controls {
+    align-items: end;
+  }
+  .row.controls label { width: 220px; }
+  .row.controls .btn { height: 40px; line-height: 40px; }
+}
+
+/* ==== Ajustes para pantallas pequeñas ==== */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 8px;
+  }
+
+  h1, h2 {
+    font-size: 18px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  input[type="date"],
+  input[type="email"],
+  .btn {
+    width: 100%;
+  }
+
+  /* La fila de controles en columnas */
+  .row.controls {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .row.controls label,
+  .row.controls .btn {
+    width: 100%;
+  }
+
+  input[type="date"],
+  .btn {
+    font-size: 15px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 10px;
+  }
+
+  /* Tabla más compacta */
+  .table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+
+  .table th, .table td {
+    padding: 6px;
+    white-space: nowrap;
+  }
+
+  .table th:nth-child(1),
+  .table td:nth-child(1) {
+    width: 28px;
+  }
+
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: 55%;
+  }
+
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 30%;
+    text-align: center;
+  }
+}
+
+/* Normaliza altura y centra texto en input y botones */
+input[type="date"],
+.btn {
+  display: inline-flex;         /* permite alinear contenido */
+  align-items: center;          /* centra verticalmente el texto */
+  justify-content: center;      /* centra horizontalmente el texto */
+  height: 44px;                 /* misma altura */
+  line-height: normal;          /* evita que el texto se descuadre */
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;             /* mejor legibilidad */
+  padding: 0 14px;              /* espacio interno uniforme */
+}

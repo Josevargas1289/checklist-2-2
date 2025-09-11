@@ -5,9 +5,9 @@ import emailjs from "@emailjs/browser";
 const GROUP_NAME = "2-2";
 
 // IDs EmailJS (si quieres ocultarlos, muévelos a .env con prefijo VITE_)
-const EMAILJS_SERVICE_ID = "";
-const EMAILJS_TEMPLATE_ID = "";
-const EMAILJS_PUBLIC_KEY = "";
+const EMAILJS_SERVICE_ID = "service_87cgo0d";
+const EMAILJS_TEMPLATE_ID = "template_ofkl6cf";
+const EMAILJS_PUBLIC_KEY = "4AZRl9G9FQJM9KUIB";
 
 function formatDate(dateStr) {
   const d = new Date(dateStr + "T00:00:00");
